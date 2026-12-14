@@ -1,9 +1,8 @@
-#include <Keypad.h>		 //Library that handles keypad scanning
+#include <Keypad.h>		
 
-const byte ROWS = 4;	// how many rows does this keypad have?
-const byte COLS = 4;        // how many columns does this keypad have?
-char keys[ROWS][COLS] = {	// fill in to match the keypad's printed labels
-
+const byte ROWS = 4;	
+const byte COLS = 4;        
+char keys[ROWS][COLS] = {	
   {'1', '2', '3', 'A'},
   {'4', '5', '6', 'B'},
   {'7', '8', '9', 'C'},
@@ -13,13 +12,12 @@ byte rowPins[ROWS] = {13, 12, 14, 27};   // R1, R2, R3, R4
 byte colPins[COLS] = {26, 25, 33, 32};   // C1, C2, C3, C4
 Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
 void setup() {
-  Serial.begin(9600);  // what baud rate matches the Serial Monitor?
+  Serial.begin(9600);  
 }
 void loop() {
-  char key = keypad.getKey();   // which function reads the currently pressed key?
+  char key = keypad.getKey();   
   if (key) {
-    Serial.println(key);  // which function prints with a line break after?
-
+    Serial.println(key);  
   }
 }
 
