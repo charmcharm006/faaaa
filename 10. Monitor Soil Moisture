@@ -1,0 +1,64 @@
+#define BLYNK_TEMPLATE_ID   "YOUR_TEMPLATE_ID"  // from Template Settings
+#define BLYNK_TEMPLATE_NAME "Soil Moisture"      // must match the template
+#define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"   // from Device Info
+#define BLYNK_PRINT Serial                      // show Blynk messages
+
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <BlynkSimpleEsp32.h>
+
+char auth[] = BLYNK_AUTH_TOKEN;
+char ssid[] = "Sumit";
+char pass[] = "Password";
+int soilPin  = 35;      // soil module A0 on GPIO 35 (ADC1)
+int ledPin   = 2;       // LED1, lights when the soil is dry
+int dryValue = 4095;    // raw reading in dry air  -- REPLACE after calibration
+int wetValue = 2650;    // raw reading in water    -- REPLACE after calibration
+BlynkTimer timer;
+void sendMoisture() {
+  int raw = analogRead(soilPin);                        // 0 .. 4095
+  int moisture = map(raw, dryValue, wetValue, 0, 100);  // convert to a percentage
+  moisture = constrain(moisture, 0, 100);               // clip to 0 .. 100
+  Blynk.virtualWrite(V0, moisture);                     // send to datastream V0
+  digitalWrite(ledPin, moisture < 30);                  // LED ON when soil is dry
+  Serial.print("Raw: ");
+  Serial.print(raw);
+  Serial.print("   Moisture: ");
+  Serial.print(moisture);
+  Serial.println(" %");
+}
+void setup() {
+  Serial.begin(9600);
+  pinMode(ledPin, OUTPUT);
+  Blynk.begin(auth, ssid, pass);
+  timer.setInterval(2000L, sendMoisture);
+}
+void loop() {
+  Blynk.run();
+  timer.run();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Module/Load	      ESP32 pin
+Soil moisture     GPIO 35 
+module analog
+output (pin AO
+of the REES52
+module)
+Relay input       GPIO 2
+(DCMTR)
+
+
