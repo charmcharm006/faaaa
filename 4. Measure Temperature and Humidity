@@ -28,9 +28,10 @@ void loop() {
 
 
 
-
-
-
+Temperature: 26.20 C
+Humidity: 72.90 %
+Temperature: 26.10 C
+Humidity: 73.10 %
 
 
 Sensor pin    Arduino pin 
