@@ -1,0 +1,47 @@
+const int BUTTON_PIN = 7;
+const int LED_PIN = 8;
+int lastButtonState = HIGH;
+int ledState = LOW;
+void setup() {
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, ledState);
+}
+void loop() {
+  int currentButtonState = digitalRead(BUTTON_PIN);
+  if (lastButtonState == HIGH && currentButtonState == LOW) {
+    ledState = !ledState;
+    digitalWrite(LED_PIN, ledState);
+    delay(50);
+  }
+  lastButtonState = currentButtonState;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Component       Arduino  
+Push Button     Pin 7
+LED 1           Pin 8
