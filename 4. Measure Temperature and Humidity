@@ -35,6 +35,4 @@ Humidity: 73.10 %
 
 
 Sensor pin    Arduino pin 
-VCC (+)	        5V
 O/P	            D4
-GND (−)	        GND
