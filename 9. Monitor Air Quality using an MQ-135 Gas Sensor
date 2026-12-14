@@ -1,32 +1,31 @@
-#define BLYNK_TEMPLATE_ID   "YOUR_TEMPLATE_ID"  // from Template Settings
-#define BLYNK_TEMPLATE_NAME "Air Quality"       // must match the template
-#define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"   // from Device Info
-#define BLYNK_PRINT Serial                      // show Blynk messages
+#define BLYNK_TEMPLATE_ID   "YOUR_TEMPLATE_ID"  
+#define BLYNK_TEMPLATE_NAME "Air Quality"       
+#define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"   
+#define BLYNK_PRINT Serial                      
  
-#include <WiFi.h>              // lets the ESP32 join a Wi-Fi network
-#include <WiFiClient.h>        // lets it connect to a server
-#include <BlynkSimpleEsp32.h>  // the Blynk library for the ESP32
- 
-char auth[] = BLYNK_AUTH_TOKEN;      // token stored as text
-char ssid[] = "Your_WiFi_Name";      // Wi-Fi name (2.4 GHz network)
-char pass[] = "Your_WiFi_Password";  // Wi-Fi password
-int gasPin    = 34;    // MQ-135 AO on GPIO 34 (ADC1, works with Wi-Fi on)
-int buzzerPin = 2;    // buzzer (BUZ on header J30) on GPIO 2
-int threshold = 1000;  // alert level: set just above your clean-air reading
-BlynkTimer timer;      // runs a function at a fixed interval
+#include <WiFi.h>              
+#include <WiFiClient.h>        
+#include <BlynkSimpleEsp32.h>  
+char auth[] = BLYNK_AUTH_TOKEN;      
+char ssid[] = "Your_WiFi_Name";      
+char pass[] = "Your_WiFi_Password";  
+int gasPin    = 34;    
+int buzzerPin = 2;    
+int threshold = 1000;  
+BlynkTimer timer;      
 void sendGas() {
-  int gasValue = analogRead(gasPin);             // a number from 0 to 4095
-  Blynk.virtualWrite(V0, gasValue);              // send it to datastream V0
-  digitalWrite(buzzerPin, gasValue > threshold); // buzzer ON above it
+  int gasValue = analogRead(gasPin);             
+  Blynk.virtualWrite(V0, gasValue);              
+  digitalWrite(buzzerPin, gasValue > threshold); 
   Serial.print("Gas value: ");
-  Serial.println(gasValue);                      // show on Serial Monitor
+  Serial.println(gasValue);                      
 }
 void setup() {
-  Serial.begin(9600);                  // Serial Monitor baud rate
-  pinMode(buzzerPin, OUTPUT);          // buzzer pin is an output
-  digitalWrite(buzzerPin, LOW);        // keep the buzzer silent at start-up
-  Blynk.begin(auth, ssid, pass);       // join Wi-Fi, then the cloud
-  timer.setInterval(2000L, sendGas);   // call sendGas() every 2 seconds
+  Serial.begin(9600);                  
+  pinMode(buzzerPin, OUTPUT);
+  digitalWrite(buzzerPin, LOW);        
+  Blynk.begin(auth, ssid, pass);
+  timer.setInterval(2000L, sendGas);   
 }
 void loop() {
   Blynk.run();   // keeps the cloud connection alive
@@ -45,28 +44,13 @@ void loop() {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ 
 
 
 
 Module/Load	          ESP32 pin
 MQ-135 analog output   GPIO 34
-(pin AO on header J4,
+(pin AO on header J4,  GPIO 2
 just below the
 MQ-135 module)	
 Buzzer input (pin BUZ   GPIO 2
