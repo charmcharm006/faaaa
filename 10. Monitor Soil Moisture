@@ -1,7 +1,7 @@
-#define BLYNK_TEMPLATE_ID   "YOUR_TEMPLATE_ID"  // from Template Settings
-#define BLYNK_TEMPLATE_NAME "Soil Moisture"      // must match the template
-#define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"   // from Device Info
-#define BLYNK_PRINT Serial                      // show Blynk messages
+#define BLYNK_TEMPLATE_ID   "YOUR_TEMPLATE_ID"  
+#define BLYNK_TEMPLATE_NAME "Soil Moisture"      
+#define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"   
+#define BLYNK_PRINT Serial                      
 
 #include <WiFi.h>
 #include <WiFiClient.h>
@@ -10,17 +10,17 @@
 char auth[] = BLYNK_AUTH_TOKEN;
 char ssid[] = "Sumit";
 char pass[] = "Password";
-int soilPin  = 35;      // soil module A0 on GPIO 35 (ADC1)
-int ledPin   = 2;       // LED1, lights when the soil is dry
-int dryValue = 4095;    // raw reading in dry air  -- REPLACE after calibration
-int wetValue = 2650;    // raw reading in water    -- REPLACE after calibration
+int soilPin  = 35;      
+int ledPin   = 2;       
+int dryValue = 4095;    
+int wetValue = 2650;    
 BlynkTimer timer;
 void sendMoisture() {
-  int raw = analogRead(soilPin);                        // 0 .. 4095
-  int moisture = map(raw, dryValue, wetValue, 0, 100);  // convert to a percentage
-  moisture = constrain(moisture, 0, 100);               // clip to 0 .. 100
-  Blynk.virtualWrite(V0, moisture);                     // send to datastream V0
-  digitalWrite(ledPin, moisture < 30);                  // LED ON when soil is dry
+  int raw = analogRead(soilPin);
+  int moisture = map(raw, dryValue, wetValue, 0, 100);  
+  moisture = constrain(moisture, 0, 100);               
+  Blynk.virtualWrite(V0, moisture);                     
+  digitalWrite(ledPin, moisture < 30);                  
   Serial.print("Raw: ");
   Serial.print(raw);
   Serial.print("   Moisture: ");
