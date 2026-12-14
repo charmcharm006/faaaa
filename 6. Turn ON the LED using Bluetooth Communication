@@ -7,7 +7,7 @@ char incomingChar;
 void setup() {
   pinMode(ledPin, OUTPUT);
   Serial.begin(115200);
-  SerialBT.begin("ESP32"); // Bluetooth device name
+  SerialBT.begin("ESP32"); 
 }
 void loop() {
   if (SerialBT.available()) {
@@ -38,5 +38,4 @@ void loop() {
 
 ESP32 Pin	     Trainer Board Point
 GPIO 2 	       LED1 signal pin (LED section, bottom-right of board)
-GND	On-board   GND (common)
-USB port	     Computer USB
+GND	On-board   GND (common) (Already done)
