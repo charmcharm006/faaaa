@@ -1,35 +1,32 @@
-#define BLYNK_TEMPLATE_ID   "TMPL3RpEUDc_t"   // identifies the template
-#define BLYNK_TEMPLATE_NAME "LED Motor"        // must match the template name
-#define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"  // unique key of THIS device
-#define BLYNK_PRINT Serial                     // show Blynk status messages
+#define BLYNK_TEMPLATE_ID   "TMPL3RpEUDc_t"   
+#define BLYNK_TEMPLATE_NAME "LED Motor"       
+#define BLYNK_AUTH_TOKEN    "YOUR_AUTH_TOKEN"  
+#define BLYNK_PRINT Serial                     
 
-#include <WiFi.h>               // lets the ESP32 join a Wi-Fi network
-#include <WiFiClient.h>         // lets the ESP32 open a connection to a server
-#include <BlynkSimpleEsp32.h>   // Blynk library for the ESP32
+#include <WiFi.h>               
+#include <WiFiClient.h>         
+#include <BlynkSimpleEsp32.h>   
 
-char auth[] = BLYNK_AUTH_TOKEN;      // token stored as text
-char ssid[] = "Your_WiFi_Name";      // Wi-Fi name (must be a 2.4 GHz network)
-char pass[] = "Your_WiFi_Password";  // Wi-Fi password
-int ledPin   = 2;    // LED1 is on GPIO 2
-int relayPin = 13;   // relay input on GPIO 13 (switches the motor)
-// Runs automatically whenever the Switch linked to V0 changes
+char auth[] = BLYNK_AUTH_TOKEN;      
+char ssid[] = "Your_WiFi_Name";      
+char pass[] = "Your_WiFi_Password";  
+int ledPin   = 2;   
+int relayPin = 13;   
 BLYNK_WRITE(V0) {
-  int value = param.asInt();     // 1 when the Switch is ON, 0 when it is OFF
-  digitalWrite(ledPin, value);   // copy the Switch state to the LED
-}
-// Runs automatically whenever the Button linked to V1 changes
+  int value = param.asInt();    
+  digitalWrite(ledPin, value);  
 BLYNK_WRITE(V1) {
-  int value = param.asInt();     // 1 when the Button is ON, 0 when it is OFF
-  digitalWrite(relayPin, value); // copy the Button state to the relay (motor)
+  int value = param.asInt();    
+  digitalWrite(relayPin, value); 
 }
 void setup() {
-  Serial.begin(9600);            // starts serial communication
-  pinMode(ledPin, OUTPUT);       // LED pin is an output
-  pinMode(relayPin, OUTPUT);     // relay pin is an output
-  Blynk.begin(auth, ssid, pass); // joins Wi-Fi, then connects to the Blynk cloud
+  Serial.begin(9600);            
+  pinMode(ledPin, OUTPUT);       
+  pinMode(relayPin, OUTPUT);     
+  Blynk.begin(auth, ssid, pass); 
 }
 void loop() {
-  Blynk.run();                   // keeps the connection alive and delivers new values
+  Blynk.run();                   
 }
 
 
