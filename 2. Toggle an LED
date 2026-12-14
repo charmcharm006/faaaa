@@ -40,5 +40,5 @@ void loop() {
 
 
 Component       Arduino  
-Push Button     Pin 7
+Push Button(SW)     Pin 7
 LED 1           Pin 8
