@@ -1,18 +1,17 @@
-int lastButtonState = HIGH;
-int ledState = LOW;
 void setup() {
   pinMode(7, INPUT_PULLUP);
   pinMode(8, OUTPUT);
-  digitalWrite(8, ledState);
 }
+int lastbs = HIGH;
+int ls = LOW;
 void loop() {
-  int currentButtonState = digitalRead(7);
-  if (lastButtonState == HIGH && currentButtonState == LOW) {
-    ledState = !ledState;
-    digitalWrite(8, ledState);
+  int currbs = digitalRead(7);
+  if (lastbs == HIGH && currbs == LOW) {
+    ls = !ls;
+    digitalWrite(8, ls);
     delay(50);
   }
-  lastButtonState = currentButtonState;
+  lastbs = currbs;
 }
 
 
