@@ -1,0 +1,42 @@
+#include "BluetoothSerial.h"
+
+#define ledPin 2
+BluetoothSerial SerialBT;
+String message = "";
+char incomingChar;
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(115200);
+  SerialBT.begin("ESP32"); // Bluetooth device name
+}
+void loop() {
+  if (SerialBT.available()) {
+    char incomingChar = SerialBT.read();
+    if (incomingChar != '\n') {
+      message += String(incomingChar);
+    } else {
+      message = "";
+    }
+    Serial.write(incomingChar);
+  }
+  if (message == "on") {
+    digitalWrite(ledPin, HIGH);
+  } else if (message == "off") {
+    digitalWrite(ledPin, LOW);
+  }
+  delay(20);
+}
+
+
+
+
+
+
+
+
+
+
+ESP32 Pin	     Trainer Board Point
+GPIO 2 	       LED1 signal pin (LED section, bottom-right of board)
+GND	On-board   GND (common)
+USB port	     Computer USB
