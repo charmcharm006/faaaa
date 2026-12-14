@@ -1,5 +1,5 @@
 
-Connection - Any pin in Arduino(7)
+Connection - Any pin in Arduino(7) to LED1
 
 void setup(){
   pinMode(7, OUTPUT);
