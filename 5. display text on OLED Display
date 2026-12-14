@@ -16,7 +16,7 @@ void loop() {
 
 
 OLED Module Pin	Arduino UNO Pin
-VCC	5V
-GND	GND
+VCC	5V (already done on board)
+GND	GND (already done on board)
 SDA	A4
 SCL	A5
