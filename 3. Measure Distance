@@ -1,13 +1,11 @@
 #define TRIG 9
 #define ECHO 10
-#define SOUND_SPEED 0.0343    // cm per microsecond
+#define SOUND_SPEED 0.0343  
 #define CM_TO_INCH  0.393701
 long  duration;
 float distanceCm;
 float distanceInch;
 
-// LiquidCrystal(RS, EN, D1, D2, D3, D4)
-// LCD bottom header -> Uno:  RS=12  EN=11  D1=5  D2=4  D3=3  D4=2
 LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
 
 void setup() {
@@ -22,26 +20,22 @@ void setup() {
 }
 
 void loop() {
-  // Send ultrasonic pulse
   digitalWrite(TRIG, LOW);
   delayMicroseconds(2);
   digitalWrite(TRIG, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
 
-  // Measure the echo
   duration = pulseIn(ECHO, HIGH);
   distanceCm = duration * SOUND_SPEED / 2;
 
-  // Print to Serial Monitor (for debugging)
   Serial.print("Distance (cm): ");
   Serial.println(distanceCm);
 
-  // Print to LCD
   lcd.setCursor(0, 0);
   lcd.print("Dist: ");
   lcd.print(distanceCm);
-  lcd.print(" cm   ");   // extra spaces clear leftover digits from previous reading
+  lcd.print(" cm   ");   
   delay(500);
 }
 
